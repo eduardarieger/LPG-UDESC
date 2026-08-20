@@ -2,18 +2,8 @@
 
 const double PI = 3.14159;
 
-void serie_sin() {
-    int n;
-    double x, rad, somatorio = 0.0;
-
-    printf("======= sen(x) - Serie de Taylor =======\n");
-    printf("Digite o valor de x (em graus) e de n: ");
-    scanf("%lf%d", &x, &n);
-
-    rad = x / 180 * PI;
-
-    long long int denominador = 1;
-    double potencia = rad;
+double serie_sin(int n, float rad) {
+    double potencia = rad, denominador = 1, somatorio = 0.0;
     int sinal = 1, fator = 2;
 
     for(int i = 0; i <= n; i++) {
@@ -26,22 +16,12 @@ void serie_sin() {
         fator += 2;
     }
 
-    printf("Resultado = %.4lf\n", somatorio);
-
-    return;
+    return somatorio;
 }
 
-void serie_cos(){
-    int n;
-    double x, rad, somatorio = 0.0;
-
-    printf("Digite o valor de x (em graus) e de n: ");
-    scanf("%lf%d", &x, &n);
-
-    rad = x / 180.0 * PI;
-
+double serie_cos(int n, float rad) {
     int sinal = 1;
-    double denominador = 1, potencia = 1;
+    double denominador = 1, potencia = 1, somatorio = 0.0;
 
     for(int i = 0; i <= 2 * n; i += 2) {
         somatorio += 1.0 / denominador * potencia * sinal;
@@ -51,13 +31,24 @@ void serie_cos(){
         sinal *= (-1);
     }
 
-    printf("Resultado: %.4lf\n", somatorio);
-
-    return;
+    return somatorio;
 }
 
 int main() {
-    serie_cos();
+    int n;
+    float x, rad;
+
+    printf("= Funções Trigonométricas - Serie de Taylor =\n");
+    printf("Digite o valor de x (em graus) e de n: ");
+    scanf("%f%d", &x, &n);
+
+
+    rad = x / 180 * PI;
+
+    printf("Resultados para n = %i:\n", n);
+    printf("sen(%.f) = %.4lf\n", x, serie_sin(n,rad));
+    printf("cos(%.f) = %.4lf\n", x, serie_cos(n,rad));
+    printf("tg(%.f) = %.4lf\n", x, serie_sin(n,rad) / serie_cos(n, rad));
 
     return 0;
 }
