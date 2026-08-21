@@ -70,23 +70,3 @@ int main() {
 
     return 0;
 }
-
-
-
-// double serie_sin(int n, float rad) {
-//     double potencia = rad, denominador = 1, somatorio = 0.0;
-//     int sinal = 1, fator = 2;
-
-//     for(int i = 0; i <= n; i++) {
-//         somatorio += (1.0 / denominador) * potencia * sinal;
-        
-//         sinal *= (-1);
-//         denominador *= fator * (fator + 1);
-//         potencia *= rad * rad;
-
-//         fator += 2;
-//     }
-
-//     return somatorio;
-// }
-
