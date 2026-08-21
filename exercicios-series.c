@@ -64,8 +64,11 @@ int main() {
     if(cos == 0) {
         printf("tg(%.f) = %s\n", x, "inexiste");
     } else {
-        if(sin / cos > -0.00001 && sin / cos < 0.00001) // evitando "zero negativo" caso tg = 0
+        if(sin / cos > -0.00001 && sin / cos < 0.00001) { // evitando "zero negativo" caso tg = 0
             printf("tg(%.f) = %.4f\n", x, 0.0);
+        } else {
+            printf("tg(%.f) = %.4f\n", x, sin / cos);
+        }
     }
 
     return 0;
