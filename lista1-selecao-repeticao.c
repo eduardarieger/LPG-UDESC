@@ -60,7 +60,6 @@ void tipo_triangulo() {
         // valida entrada correta dos valores
         if(scanf("%lf%lf%lf", &A, &B, &C) != 3 || A == 0 || B == 0 || C == 0) {
             printf("Entrada invalida. Tente novamente\n");
-    
             // limpa o buffer do teclado no caso de entrada invalida (não lida pelo scanf)
             while(getchar() != '\n');
     
@@ -109,8 +108,44 @@ void tipo_triangulo() {
     return;
 }
 
+void tempo_jogo() {
+    int inicio, fim, validacao;
+
+    printf("= TEMPO DE JOGO =\n");
+
+    // etapa de entrada de dados:
+    do {
+        printf("Insira os horarios de inicio e fim de jogo: ");
+
+        // valida entrada correta dos valores
+        if(scanf("%d%d", &inicio, &fim) != 2) {
+            printf("Entrada invalida. Tente novamente\n");
+            // limpa o buffer do teclado no caso de entrada invalida (não lida pelo scanf)
+            while(getchar() != '\n');
+
+            validacao = 0;
+        } else {
+            validacao = 1;
+        }
+    } while(validacao == 0);
+
+    // cálculo da duração conforme tipo de entrada
+    if(inicio == fim) {
+        printf("O JOGO DUROU 24 HORA(S)\n");
+        return;
+    }
+    if(inicio > fim) {
+        printf("O JOGO DUROU %d HORA(S)\n", 24 - inicio + fim);
+        return;
+    }
+
+    printf("O JOGO DUROU %d HORA(S)\n", fim - inicio);
+
+    return;
+}
+
 int main() {
-    tipo_triangulo();
+    tempo_jogo();
 
     return 0;
 }
