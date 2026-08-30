@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-void coordenadas() {
+void coordenadas_1() {
     double x, y;
     int validacao;
 
@@ -47,7 +47,7 @@ void coordenadas() {
     return;
 }
 
-void tipo_triangulo() {
+void tipo_triangulo_2() {
     double A, B, C;
     int validacao;
 
@@ -108,7 +108,7 @@ void tipo_triangulo() {
     return;
 }
 
-void tempo_jogo() {
+void tempo_jogo_3() {
     int inicio, fim, validacao;
 
     printf("= TEMPO DE JOGO =\n");
@@ -144,8 +144,52 @@ void tempo_jogo() {
     return;
 }
 
+void contagem_inteiros_4() {
+    int n, x, validacao;
+    int pares = 0, impares = 0, positivos = 0, negativos = 0;
+
+    // entrada e checagem de n
+    printf("===== PARES, IMPARES, POSITIVOS E NEGATIVOS =====\n");
+    do {
+        printf("Insira o numero de inteiros que deseja enviar: ");
+        if(scanf("%d", &n) != 1 || n <= 0) {
+            printf("Entrada invalida. Tente novamente.\n");
+
+            while(getchar() != '\n');
+
+            validacao = 0;
+        } else {
+            validacao = 1;
+        }
+    } while(validacao == 0);
+
+    // entrada dos valores + contagem
+    for(int i = 1; i <= n; i++) {
+        printf("Insira o %do valor: ", i);
+        scanf("%d", &x);
+        // etapa de verificação + contagem
+        if(x % 2 == 0) {
+            pares += 1;
+        } else {
+            impares += 1;
+        }
+        if(x > 0) {
+            positivos += 1;
+        } else if(x != 0) {
+            negativos += 1;
+        }
+    }
+
+    printf("\n%d valor(es) par(es)\n", pares);
+    printf("%d valor(es) impar(es)\n", impares);
+    printf("%d valor(es) positivo(s)\n", positivos);
+    printf("%d valor(es) negativo(s)\n", negativos);
+
+    return;
+}
+
 int main() {
-    tempo_jogo();
+    contagem_inteiros_4();
 
     return 0;
 }
