@@ -188,8 +188,46 @@ void contagem_inteiros_4() {
     return;
 }
 
+void medias_ponderadas_5() {
+    int n, validacao;
+    double p2, p3, p5;
+
+    printf("= MEDIAS PONDERADAS =\n");
+    // entrada de dados e checagem
+    do {
+        printf("Digite o numero de casos a calcular: ");
+        if(scanf("%d", &n) != 1 || n <= 0) {
+            printf("Entrada invalida. Tente novamente.\n");
+
+            validacao = 0;
+            while(getchar() != '\n');    // limpa o buffer do teclado caso o valor digitado != int
+        } else {
+            validacao = 1;
+        }
+    } while(validacao == 0);
+
+    for(int i = 1; i <= n; i++) {
+        // entrada dos tres valores e checagem da corretude da mesma
+        do {
+            printf("Insira tres valores para compor a media: ");
+            if(scanf("%lf%lf%lf", &p2, &p3, &p5) != 3) {
+                printf("Entrada invalida. Tente novamente.\n");
+    
+                while(getchar() != '\n');
+                validacao = 0;
+            } else {
+                validacao = 1;
+            }
+        } while(validacao == 0);
+        // saída da media calculada
+        printf("%.1lf\n", (2 * p2 + 3 * p3 + 5 * p5) / 10);
+    }
+
+    return;
+}
+
 int main() {
-    contagem_inteiros_4();
+    medias_ponderadas_5();
 
     return 0;
 }
