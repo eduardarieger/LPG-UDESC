@@ -227,7 +227,7 @@ void medias_ponderadas_5() {
     return;
 }
 
-void soma_impares_consecutivos_6() {
+void soma_impares_consecutivosI_6() {
     int X, Y, soma = 0;
     short validacao;
     
@@ -268,8 +268,64 @@ void soma_impares_consecutivos_6() {
     return;
 }
 
+void soma_impares_consecutivosII_7() {
+    int X, Y;
+    short n, validacao;
+
+    printf("= SOMA DE IMPARES CONSECUTIVOS II =\n");
+    // entrada de n e checagem de sua corretude
+    do {
+        printf("Digite o numero de casos de teste: ");
+        if(scanf("%d", &n) != 1 || n < 1) {
+            printf("Entrada invalida. Tente novamente.\n");
+            
+            while(getchar() != '\n');
+            validacao = 0;
+        } else {
+            validacao = 1;
+        }
+    } while(validacao == 0);
+    // executa n vezes entrada e validação de X e Y + organização das variáveis + cálculo da soma + print da soma
+    for(int i = 1; i <= n; i++) {
+        int soma = 0; // reinicia a variável a cada loop
+        // entrada e validação de X e Y
+        do {
+            printf("Insira os valores de X e Y: ");
+            if(scanf("%d%d", &X, &Y) != 2) {
+                printf("Entrada invalida. Tente novamente.\n");
+
+                while(getchar() != '\n');
+                validacao = 0;
+            } else { 
+                validacao = 1;
+            }
+        } while(validacao == 0);
+        // organiza as variáveis (X sempre como o menor valor)
+        if(X > Y) {
+            X = X + Y;
+            Y = X - Y;
+            X = X - Y;
+        }
+        // prepara o X para entrar no somatório
+        if(X % 2 == 0) {
+            X++;
+        } else {
+            X += 2;
+        }
+
+        while(X < Y) {
+            soma += X;
+            X += 2;
+        }
+        
+        printf("%d\n", soma);
+    }
+    
+    return;
+}
+
 int main() {
-    soma_impares_consecutivos_6();
+    soma_impares_consecutivosII_7();
 
     return 0;
 }
