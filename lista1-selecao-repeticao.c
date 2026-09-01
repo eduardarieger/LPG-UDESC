@@ -145,14 +145,15 @@ void tempo_jogo_3() {
 }
 
 void contagem_inteiros_4() {
-    int n, x, validacao;
+    int x;
+    short n, validacao;
     int pares = 0, impares = 0, positivos = 0, negativos = 0;
 
     // entrada e checagem de n
     printf("===== PARES, IMPARES, POSITIVOS E NEGATIVOS =====\n");
     do {
         printf("Insira o numero de inteiros que deseja enviar: ");
-        if(scanf("%d", &n) != 1 || n <= 0) {
+        if(scanf("%hu", &n) != 1 || n <= 0) {
             printf("Entrada invalida. Tente novamente.\n");
 
             while(getchar() != '\n');
@@ -189,14 +190,14 @@ void contagem_inteiros_4() {
 }
 
 void medias_ponderadas_5() {
-    int n, validacao;
+    short n, validacao;
     double p2, p3, p5;
 
     printf("= MEDIAS PONDERADAS =\n");
     // entrada de dados e checagem
     do {
         printf("Digite o numero de casos a calcular: ");
-        if(scanf("%d", &n) != 1 || n <= 0) {
+        if(scanf("%hu", &n) != 1 || n <= 0) {
             printf("Entrada invalida. Tente novamente.\n");
 
             validacao = 0;
@@ -226,8 +227,49 @@ void medias_ponderadas_5() {
     return;
 }
 
+void soma_impares_consecutivos_6() {
+    int X, Y, soma = 0;
+    short validacao;
+    
+    printf("= SOMA DE IMPARES CONSECUTIVOS I =\n");
+    // entrada e checagem dos valores de X e Y:
+    do {
+        printf("Insira os valores de X e Y: ");
+        if(scanf("%d%d", &X, &Y) != 2) {
+            printf("Entrada invalida. Tente novamente.\n");
+
+            while(getchar() != '\n');
+            validacao = 0;
+        } else {
+            validacao = 1;
+        }
+    } while(validacao == 0);
+
+    // organizando X sempre como MENOR elemento para entrar no loop (algoritmo de troca de valores)
+    if(X > Y) {
+        X = X + Y;
+        Y = X - Y;
+        X = X - Y;
+    }
+    // caso X seja par, torna-se ímpar antes de entrar no loop while
+    if(X % 2 == 0) {
+        X++;
+    } else {    // caso ímpar, inicia pelo primeiro ímpar após o valor de entrada
+        X += 2;
+    }
+    // soma de ímpar em ímpar
+    while(X < Y) {
+        soma += X;
+        X += 2;
+    }
+    // saída do resultado
+    printf("%d\n", soma);
+
+    return;
+}
+
 int main() {
-    medias_ponderadas_5();
+    soma_impares_consecutivos_6();
 
     return 0;
 }
