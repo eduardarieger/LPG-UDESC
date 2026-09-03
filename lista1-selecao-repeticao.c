@@ -5,7 +5,7 @@ void coordenadas_1() {
     int validacao;
 
     do {
-        printf("==== COORDENADAS DE UM PONTO ====\n");
+        printf("\n==== COORDENADAS DE UM PONTO (1) ====\n");
         printf("Insira os valores de x e y: ");
 
         // verifica se a entrada ocorreu corretamente (tipo)
@@ -51,7 +51,7 @@ void tipo_triangulo_2() {
     double A, B, C;
     int validacao;
 
-    printf("= TIPO DE TRIANGULO =\n");
+    printf("\n= TIPO DE TRIANGULO (2) =\n");
 
     // etapa de entrada de dados:
     do {
@@ -111,7 +111,7 @@ void tipo_triangulo_2() {
 void tempo_jogo_3() {
     int inicio, fim, validacao;
 
-    printf("= TEMPO DE JOGO =\n");
+    printf("\n= TEMPO DE JOGO (3) =\n");
 
     // etapa de entrada de dados:
     do {
@@ -150,7 +150,7 @@ void contagem_inteiros_4() {
     int pares = 0, impares = 0, positivos = 0, negativos = 0;
 
     // entrada e checagem de n
-    printf("===== PARES, IMPARES, POSITIVOS E NEGATIVOS =====\n");
+    printf("\n===== PARES, IMPARES, POSITIVOS E NEGATIVOS (4) =====\n");
     do {
         printf("Insira o numero de inteiros que deseja enviar: ");
         if(scanf("%hu", &n) != 1 || n <= 0) {
@@ -193,7 +193,7 @@ void medias_ponderadas_5() {
     short n, validacao;
     double p2, p3, p5;
 
-    printf("= MEDIAS PONDERADAS =\n");
+    printf("\n= MEDIAS PONDERADAS (5) =\n");
     // entrada de dados e checagem
     do {
         printf("Digite o numero de casos a calcular: ");
@@ -231,7 +231,7 @@ void soma_impares_consecutivosI_6() {
     int X, Y, soma = 0;
     short validacao;
     
-    printf("= SOMA DE IMPARES CONSECUTIVOS I =\n");
+    printf("\n= SOMA DE IMPARES CONSECUTIVOS I (6) =\n");
     // entrada e checagem dos valores de X e Y:
     do {
         printf("Insira os valores de X e Y: ");
@@ -272,11 +272,11 @@ void soma_impares_consecutivosII_7() {
     int X, Y;
     short n, validacao;
 
-    printf("= SOMA DE IMPARES CONSECUTIVOS II =\n");
+    printf("\n= SOMA DE IMPARES CONSECUTIVOS II (7) =\n");
     // entrada de n e checagem de sua corretude
     do {
         printf("Digite o numero de casos de teste: ");
-        if(scanf("%d", &n) != 1 || n < 1) {
+        if(scanf("%hu", &n) != 1 || n < 1) {
             printf("Entrada invalida. Tente novamente.\n");
             
             while(getchar() != '\n');
@@ -324,8 +324,87 @@ void soma_impares_consecutivosII_7() {
     return;
 }
 
+// funções auxiliares escritas no final do arquivo
+void pausa();
+void limpa_terminal();
+
 int main() {
-    soma_impares_consecutivosII_7();
+    short opcao;
+
+    do {
+        limpa_terminal();   // "limpa" a visão do terminal em execução
+        printf("====== MENU DE EXERCICIOS - LISTA 1 ======\n");
+        printf("(1) COORDENADAS DE UM PONTO\n");
+        printf("(2) TIPOS DE TRIANGULOS\n");
+        printf("(3) TEMPO DE JOGO\n");
+        printf("(4) PARES, IMPARES, POSITIVOS E NEGATIVOS\n");
+        printf("(5) MEDIAS PONDERADAS\n");
+        printf("(6) SOMA DE IMPARES CONSECUTIVOS I\n");
+        printf("(7) SOMA DE IMPARES CONSECUTIVOS II\n");
+
+        printf("\n*Digite zero (0) para encerrar.\n\n");
+        // entrada e validação da opção escolhida (repete caso incorreta):
+        do {
+            printf("Selecione o numero do exercicio: ");
+            if(scanf("%hd", &opcao) != 1 || opcao < 0 || opcao > 7) {
+                printf("Entrada invalida. Tente novamente.\n");
+                
+                while(getchar() != '\n');
+                opcao = -1;
+            }
+        } while (opcao < 0 || opcao > 7);
+
+        limpa_terminal();
+        // executa uma das funções baseado na escolha do usuário:
+        switch(opcao) {
+            case 1:
+                coordenadas_1();
+                pausa();
+                break;
+            case 2:
+                tipo_triangulo_2();
+                pausa();
+                break;
+            case 3: 
+                tempo_jogo_3();
+                pausa();
+                break;
+            case 4:
+                contagem_inteiros_4();
+                pausa();
+                break;
+            case 5:
+                medias_ponderadas_5();
+                pausa();
+                break;
+            case 6:
+                soma_impares_consecutivosI_6();
+                pausa();
+                break;
+            case 7:
+                soma_impares_consecutivosII_7();
+                pausa();
+                break;
+            default:
+                printf("Encerrando...\n");
+                break;
+        }
+    } while (opcao != 0);  
 
     return 0;
+}
+
+// esta pequena função "pausa" o programa para que o usuário observe o resultado antes de retornar ao menu
+void pausa() {
+    printf("\nAperte 'Enter' para retornar ao menu\n");
+    getchar();  // limpa o buffer do teclado
+    while(getchar() != '\n');   // aguarda o usuário pressionar 'enter'
+
+    return;
+}
+// esta função "limpa" a visão do terminal, movendo o cursos pra cima
+void limpa_terminal() {
+    // \033[H move o cursor para o canto
+    // \033[J limpa a tela a partir da posição do cursor
+    printf("\033[H\033[J");
 }
