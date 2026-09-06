@@ -13,6 +13,24 @@ int compara(float a[], float b[], int n) {
     return 1;   // caso todos os termos analisados sejam iguais, o laço termina e retorna 1
 }
 
+void fibonacci(long int v[], int n) {
+    long int n1 = 0, n2 = 1;
+
+    if(n > 0) {
+        for(int i = 0; i < n; i++) {
+            v[i] = n1;
+
+            // troca de valores entre n1 e n2
+            n1 = n1 + n2;
+            n2 = n1 - n2;
+            n1 = n1 - n2;
+            // adiciona o valor antigo de n2 (agora em n1), ao valor novo de n2 (valor antigo de n1). Ou seja, n2 = n1 + n2
+            n2 += n1;
+        }
+    }
+    return;
+}
+
 /*
 Pela função principal, é possível testar cada uma das funções da lista.
 Em cada caso da estrutura 'switch-case', pode-se alterar os dados para testar o funcionamento das funções. 
@@ -22,7 +40,7 @@ int main() {
 
     printf("= LISTA 3 - VETORES E FUNCOES =\n");
     printf("(1) Comparacao de vetores\n");
-    printf("(2)\n");
+    printf("(2) Fibonacci\n");
     printf("(3)\n");
     printf("(4)\n");
     printf("(5)\n");
@@ -47,6 +65,18 @@ int main() {
             printf("Booleano: %i\n", compara(a, b, 5));
             break;
         case 2:
+            // altere os valores para testar a função
+            long int fibo[94] = {0}; // vetor nulo com capacidade máxima de 94 termos
+            int n = 30;  // número de termos a preencher no vetor
+            
+            fibonacci(fibo, n);
+
+            // printando os n valores preenchidos no vetor
+            for(int i = 0; i < n; i++) {
+                printf("%ld ", fibo[i]);
+            }
+            printf("\n");
+            
             break;
         case 3:
             break;
