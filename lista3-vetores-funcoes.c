@@ -31,6 +31,30 @@ void fibonacci(long int v[], int n) {
     return;
 }
 
+int soma_primos(int v[], int n) {
+    int somatorio = 0, primo;
+
+    for(int i = 0; i < n; i++) {
+        primo = 1;
+        // este bloco verifica se é primo
+        if(v[i] <= 1) { 
+            primo = 0;
+        } else {
+            for(int j = 2; j * j <= v[i]; j++) {
+                if(v[i] % j == 0) {
+                    primo = 0;
+                    break; // ao detectar o primeiro divisor, interrompe o loop
+                }
+            }
+        }
+        // caso, após os testes, seja primo, inclui no somatório
+        if(primo == 1) {
+            somatorio += v[i];
+        }
+    }
+    return somatorio;
+}
+
 /*
 Pela função principal, é possível testar cada uma das funções da lista.
 Em cada caso da estrutura 'switch-case', pode-se alterar os dados para testar o funcionamento das funções. 
@@ -41,7 +65,7 @@ int main() {
     printf("= LISTA 3 - VETORES E FUNCOES =\n");
     printf("(1) Comparacao de vetores\n");
     printf("(2) Fibonacci\n");
-    printf("(3)\n");
+    printf("(3) Soma primos\n");
     printf("(4)\n");
     printf("(5)\n");
     do {
@@ -79,6 +103,10 @@ int main() {
             
             break;
         case 3:
+            // altere os valores para testar a função
+            int vetor_soma_primos[5] = {-1, 0, 13, 1, 43};
+
+            printf("Somatorio dos primos: %i\n", soma_primos(vetor_soma_primos, 5));
             break;
         case 4:
             break;
