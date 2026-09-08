@@ -55,6 +55,24 @@ int soma_primos(int v[], int n) {
     return somatorio;
 }
 
+void busca_todos(int v[], int n, int chave, int indices[]) {
+    unsigned short idx = 0; // indíce de controle do vetor indices
+    for(int i = 0; i < n; i++) {
+        if(v[i] == chave) { // se o elemento de v corresponder à chave, seu índice é armazenado
+            indices[idx] = i;
+            idx++; 
+        }
+    }
+    // se o numero de índices armazenados != capacidade total do vetor, preenche os espaços restantes com '-1'
+    if(n != idx) {
+        while(n != idx) {
+            indices[idx] = -1;
+            idx++;
+        }
+    }
+    return;
+}
+
 /*
 Pela função principal, é possível testar cada uma das funções da lista.
 Em cada caso da estrutura 'switch-case', pode-se alterar os dados para testar o funcionamento das funções. 
@@ -66,7 +84,7 @@ int main() {
     printf("(1) Comparacao de vetores\n");
     printf("(2) Fibonacci\n");
     printf("(3) Soma primos\n");
-    printf("(4)\n");
+    printf("(4) Busca em vetor\n");
     printf("(5)\n");
     do {
         printf("\nDigite o numero do exercicio: ");
@@ -91,12 +109,12 @@ int main() {
         case 2:
             // altere os valores para testar a função
             long int fibo[94] = {0}; // vetor nulo com capacidade máxima de 94 termos
-            int n = 30;  // número de termos a preencher no vetor
+            int n2 = 30;  // número de termos a preencher no vetor
             
-            fibonacci(fibo, n);
+            fibonacci(fibo, n2);
 
             // printando os n valores preenchidos no vetor
-            for(int i = 0; i < n; i++) {
+            for(int i = 0; i < n2; i++) {
                 printf("%ld ", fibo[i]);
             }
             printf("\n");
@@ -109,6 +127,24 @@ int main() {
             printf("Somatorio dos primos: %i\n", soma_primos(vetor_soma_primos, 5));
             break;
         case 4:
+            // altere os valores para testar a função
+            int v[10] = {3, 6, 7, -1, 3, 12, 9, 8, 3, 17};
+            int indices[10] = {0};
+            int n4 = 10, chave = 3;
+
+            busca_todos(v, n4, chave, indices);
+
+            // imprimindo o vetor de índices na tela
+            printf("indices = {");
+            for(int i = 0; i < n4; i++) { 
+                printf("%i", indices[i]);
+                if(i != n4 - 1) {
+                    printf(",");
+                } else {
+                    printf("}\n");
+                }
+            }
+
             break;
         case 5:
             break;
