@@ -7,7 +7,7 @@
 void mostrar_conjunto(int conjunto, int mat_conjuntos[MAX_CONJUNTOS][MAX_ELEMENTOS], int i_contador, int i_conjuntos[]);
 void mostrar_todos(int mat_conjuntos[MAX_CONJUNTOS][MAX_ELEMENTOS], int i_contador, int i_conjuntos[]);
 int remover_conjunto(int mat_conjuntos[MAX_CONJUNTOS][MAX_ELEMENTOS], int i_contador, int i_conjuntos[]);
-void inserir_dados(int mat_conjuntos[MAX_CONJUNTOS][MAX_ELEMENTOS], int i_conjuntos[MAX_CONJUNTOS], int i_contador);
+void inserir_dados(int mat_conjuntos[MAX_CONJUNTOS][MAX_ELEMENTOS], int i_contador, int i_conjuntos[]);
 
 // funções auxiliares
 int escolher_conjunto(int i_contador);
@@ -15,7 +15,7 @@ int procura_igual(int chave, int linha, int qtd, int max_colunas, int mat[][max_
 
 int main() {
     int mat_conjuntos[MAX_CONJUNTOS][MAX_ELEMENTOS] = {0};
-    int i_conjuntos[8]; // cada espaço do vetor representa a quantidade de elementos em cada conjunto
+    int i_conjuntos[8] = {0}; // cada espaço do vetor representa a quantidade de elementos em cada conjunto
     int i_contador = 0, opcao;
 
     do {
@@ -49,7 +49,7 @@ int main() {
                 break;
                 
             case 2:
-                inserir_dados(mat_conjuntos, i_conjuntos, i_contador);
+                inserir_dados(mat_conjuntos, i_contador, i_conjuntos);
                 break;
 
             case 3:
@@ -111,34 +111,40 @@ int remover_conjunto(int mat_conjuntos[MAX_CONJUNTOS][MAX_ELEMENTOS], int i_cont
         return 0;   
     }
 
+    printf("======== REMOVENDO UM CONJUNTO ========\n");
     short conjunto;
     do {
         mostrar_todos(mat_conjuntos, i_contador, i_conjuntos);
-        printf("Escolha um conjunto para remover > ");
-        // tratando entrada e possíveis erros
-        if(scanf("%hd", &conjunto) != 1) {
-            printf("Erro: entrada invalida. Tente novamente.\n");
+        conjunto = escolher_conjunto(i_contador);
+        // printf("Escolha um conjunto para remover > ");
+        // // tratando entrada e possíveis erros
+        // if(scanf("%hd", &conjunto) != 1) {
+        //     printf("Erro: entrada invalida. Tente novamente.\n");
 
-            while(getchar() != '\n');   // limpa caracteres armazenados no teclado
-            conjunto = -1;
-        }
+        //     while(getchar() != '\n');   // limpa caracteres armazenados no teclado
+        //     conjunto = -1;
+        // }
         if(conjunto < 0 || conjunto >= i_contador) {
-            printf("Erro: conjunto inexistente.\n");
+            printf("Erro: conjunto inexistente.\n\n");
         }
     } while(conjunto < 0 || conjunto >= i_contador);
 
     // reorganiza matriz, sobrescrevendo o conjunto removido com os próximos conjuntos
     for(int m = conjunto + 1; m < i_contador; m++) {
-        for(int n = 0; n < n < i_conjuntos[m]; n++) {   // roda o loop somente até o último elemento do conjunto
+        for(int n = 0; n < MAX_ELEMENTOS; n++) {
             mat_conjuntos[m - 1][n] = mat_conjuntos[m][n];
         }
+        i_conjuntos[m - 1] = i_conjuntos[m];    // alterando/reorganizando a quantidade de elementos de cada conjunto
     }
 
     // esvazia último conjunto presente na matriz
     short ultimo_conjunto = i_contador - 1;
     for(int n = 0; n < i_conjuntos[ultimo_conjunto]; n++) {
-        mat_conjuntos[ultimo_conjunto][n] = mat_conjuntos[ultimo_conjunto][n];
+        mat_conjuntos[ultimo_conjunto][n] = 0;
     }
+    i_conjuntos[ultimo_conjunto] = 0;
+
+    printf("Conjunto %hd removido com sucesso!\n\n", conjunto);
 
     return 1;
 }
@@ -146,7 +152,7 @@ int remover_conjunto(int mat_conjuntos[MAX_CONJUNTOS][MAX_ELEMENTOS], int i_cont
 void mostrar_conjunto(int conjunto, int mat_conjuntos[MAX_CONJUNTOS][MAX_ELEMENTOS], int i_contador, int i_conjuntos[]) {
     // early return caso conjunto selecionado não exista
     if(conjunto >= i_contador || conjunto < 0) {
-        printf("Erro: este conjunto nao existe!");
+        printf("Erro: este conjunto nao existe!\n");
         return;
     }
 
@@ -154,7 +160,7 @@ void mostrar_conjunto(int conjunto, int mat_conjuntos[MAX_CONJUNTOS][MAX_ELEMENT
     printf("Conjunto %d - {", conjunto);
     for(int n = 0; n < i_conjuntos[conjunto]; n++) {
         printf("%d", mat_conjuntos[conjunto][n]);
-        if(n != i_conjuntos - 1) {
+        if(n != i_conjuntos[conjunto] - 1) {
             printf(", ");
         }
     }
@@ -166,7 +172,7 @@ void mostrar_conjunto(int conjunto, int mat_conjuntos[MAX_CONJUNTOS][MAX_ELEMENT
 void mostrar_todos(int mat_conjuntos[MAX_CONJUNTOS][MAX_ELEMENTOS], int i_contador, int i_conjuntos[]) {
     // se não houver nenhum conjunto criado -> early return
     if(i_contador == 0) {
-        printf("Erro: nao ha conjuntos para mostrar :(\n");
+        printf("Erro: nao ha conjuntos para mostrar :(\n\n");
         return;
     }
 
@@ -175,29 +181,28 @@ void mostrar_todos(int mat_conjuntos[MAX_CONJUNTOS][MAX_ELEMENTOS], int i_contad
 
         printf("{");
         for(int n = 0; n < i_conjuntos[m]; n++) { // imprime apenas a quantidade de elementos existentes no conjunto
-            printf("%d ", mat_conjuntos[m][n]);
+            printf("%d", mat_conjuntos[m][n]);
+            if(n != i_conjuntos[m] - 1) {
+                printf(", ");
+            }
         }
         printf("}");
         printf("\n");
     }
+    printf("\n");
 
     return;
 }
 
-void inserir_dados(int mat_conjuntos[MAX_CONJUNTOS][MAX_ELEMENTOS], int i_conjuntos[MAX_CONJUNTOS], int i_contador) {
+void inserir_dados(int mat_conjuntos[MAX_CONJUNTOS][MAX_ELEMENTOS], int i_contador, int i_conjuntos[]) {
     int indice_conjunto, escolha;
 
     printf("\n\n============== INSERINDO DADOS EM UM CONJUNTO ==============\n");
-    printf("Escolha um conjunto para insercao de dados:\n");
-    for(int i = 0; i < i_contador; i++) {
-        printf("- %d\n", i);
-    }
-
-    do {
-        printf("Escolha o indice: \n > ");
-        scanf("%d", &indice_conjunto);
+    do{ 
+        indice_conjunto = escolher_conjunto(i_contador);    // função que adicionei pra facilitar (já tinha usado em outra função)
+    
         if(indice_conjunto < 0 || indice_conjunto >= i_contador) {
-            printf("\nErro: o conjunto %d ainda nao foi criado! Tente novamente\n\n", indice_conjunto);
+            printf("Erro: este conjunto nao existe! Tente novamente\n\n");
         }
     } while(indice_conjunto < 0 || indice_conjunto >= i_contador);
 
@@ -214,34 +219,31 @@ void inserir_dados(int mat_conjuntos[MAX_CONJUNTOS][MAX_ELEMENTOS], int i_conjun
         }
     } 
 
-
     printf("\n\n-> INSERINDO DADOS NO CONJUNTO %d\n", indice_conjunto);
     printf("\nALERTA: ao digitar zero, voce ira encerrar o processo!\n\n");
 
-    
+    int quantidade, elemento;
     while(i_conjuntos[indice_conjunto] < MAX_ELEMENTOS) {
-        int quantidade = i_conjuntos[indice_conjunto]; // variavel mais clara de quantos elementos tem o conjunto
-        int elemento; // variavel mais clara para guardar o elemento digitado pelo usuario, muda a cada digitação
-
-        printf("Digite o elemento numero %d: ", quantidade + 1);
+        quantidade = i_conjuntos[indice_conjunto];
+        
+        printf("Digite o elemento %d: ", quantidade + 1);
         scanf("%d", &elemento);
 
-        // conferindo se o usuário digitou zero
+        // conferindo se o usuário digitou zero, então finaliza inserção
         if(elemento == 0) {
             printf("\n\n\n");
             return; // retorna ao menu
         }
 
-        //conferindo se há elementos iguais 
+        // caso o elemento não seja zero, conferinde se há elementos iguais 
         if(procura_igual(elemento, indice_conjunto, quantidade, MAX_ELEMENTOS, mat_conjuntos)) {
-            printf("Ops! Parece que voce ja tem esse elemento no conjunto :c\n Tente escrever um diferente!\n\n");
+            printf("Ops! Parece que voce ja tem esse elemento no conjunto :c\nTente escrever um diferente!\n\n");
         } else {
-            mat_conjuntos[indice_conjunto][i_conjuntos[indice_conjunto]] = elemento; // colocando o numero digitado na matriz
+            mat_conjuntos[indice_conjunto][quantidade] = elemento; // colocando o numero digitado na matriz
             i_conjuntos[indice_conjunto]++; // incrementando a qntd de elementos no conjunto 
         }
-
     }
-
+    
     if(i_conjuntos[indice_conjunto] == MAX_ELEMENTOS) {
         printf("\n\nParece que voce atingiu o numero maximo de elementos em um conjunto! :c\n\n");
         return; // voltar para o menu 
@@ -259,21 +261,25 @@ int procura_igual(int chave, int linha, int qtd, int max_colunas, int mat[][max_
 }
 
 int escolher_conjunto(int i_contador) {
-    short conjunto, validacao;
+    if(i_contador == 0) {
+        printf("Erro: nao ha conjuntos para mostrar :(\n\n");
+        return -1;
+    }
 
+    short conjunto, validacao;
     // imprimindo indices dos conjuntos existentes
-    printf("Conjuntos disponiveis: ");
+    printf("Indices dos conjuntos disponiveis: ");
     for(int i = 0; i < i_contador; i++) {
         printf("%d", i);
         if(i != i_contador - 1) {
-            printf(" |");
+            printf(" / ");
         }
     }
     printf("\n");
 
     // loop que garante entrada correta (int >= 0)
     do {
-        printf("Escolha um conjunto para mostrar > ");
+        printf("Escolha um conjunto > ");
         if(scanf("%hd", &conjunto) != 1) {
             printf("Erro: entrada invalida. Tente novamente.\n");
             validacao = 0;
