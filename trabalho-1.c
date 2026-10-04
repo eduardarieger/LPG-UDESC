@@ -12,8 +12,7 @@ int interseccao(int i_contador, int i_conjuntos[], int mat_conjuntos[MAX_CONJUNT
 
 // funções auxiliares
 int escolher_conjunto(int i_contador);
-int procura_igual(int chave, int linha, int qtd, int mat[][MAX_ELEMENTOS]);
-int eh_igual(int chave, int conjunto, int i_conjuntos[], int mat_conjuntos[MAX_CONJUNTOS][MAX_ELEMENTOS]);
+int procura_igual(int chave, int conjunto, int i_conjuntos[], int mat_conjuntos[MAX_CONJUNTOS][MAX_ELEMENTOS]);
 
 int main() {
     int mat_conjuntos[MAX_CONJUNTOS][MAX_ELEMENTOS] = {0};
@@ -232,8 +231,8 @@ void inserir_dados(int mat_conjuntos[MAX_CONJUNTOS][MAX_ELEMENTOS], int i_contad
             return; // retorna ao menu
         }
 
-        // caso o elemento não seja zero, conferinde se há elementos iguais 
-        if(procura_igual(elemento, indice_conjunto, quantidade, mat_conjuntos)) {
+        // caso o elemento não seja zero, confere se há elementos iguais 
+        if(procura_igual(elemento, indice_conjunto, i_conjuntos, mat_conjuntos)) {
             printf("Ops! Parece que voce ja tem esse elemento no conjunto :c\nTente escrever um diferente!\n\n");
         } else {
             mat_conjuntos[indice_conjunto][quantidade] = elemento; // colocando o numero digitado na matriz
@@ -274,7 +273,7 @@ int interseccao(int i_contador, int i_conjuntos[], int mat_conjuntos[MAX_CONJUNT
     short idx = i_conjuntos[i_contador];
     for(int i = 0; i < i_conjuntos[conjunto_A]; i++) {
         chave = mat_conjuntos[conjunto_A][i];
-        if(eh_igual(chave, conjunto_B, i_conjuntos, mat_conjuntos)) {
+        if(procura_igual(chave, conjunto_B, i_conjuntos, mat_conjuntos)) {
             mat_conjuntos[i_contador][idx] = chave;
             idx++;
         }
@@ -288,7 +287,9 @@ int interseccao(int i_contador, int i_conjuntos[], int mat_conjuntos[MAX_CONJUNT
     return 1;
 }
 
-int eh_igual(int chave, int conjunto, int i_conjuntos[], int mat_conjuntos[MAX_CONJUNTOS][MAX_ELEMENTOS]) {
+// funções auxiliares:
+// procura elementos iguais em um conjunto
+int procura_igual(int chave, int conjunto, int i_conjuntos[], int mat_conjuntos[MAX_CONJUNTOS][MAX_ELEMENTOS]) {
     for(int i = 0; i < i_conjuntos[conjunto]; i++) {
         if(mat_conjuntos[conjunto][i] == chave) {
             return 1;
@@ -296,17 +297,7 @@ int eh_igual(int chave, int conjunto, int i_conjuntos[], int mat_conjuntos[MAX_C
     }
     return 0;
 }
-
-// procura elementos iguais em um conjunto
-int procura_igual(int chave, int linha, int qtd, int mat[][MAX_ELEMENTOS]) {
-    for(int coluna = 0; coluna < qtd; coluna++) {
-        if(chave == mat[linha][coluna]) { // conferindo o numero que acabou de ser digitado com cada um dos elementos digitados anteriormente 
-            return 1; // elementos iguais
-        }
-    }
-    return 0; // sem elementos iguais
-}
-
+// faz o processo de entrada de dados para selecionar um conjunto
 int escolher_conjunto(int i_contador) {
     if(i_contador == 0) {
         printf("Erro: nao ha conjuntos para mostrar :(\n\n");
