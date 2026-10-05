@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <math.h>
 
 #define MAX_CONJUNTOS 8
 #define MAX_ELEMENTOS 10
@@ -9,6 +10,8 @@ void mostrar_todos(int mat_conjuntos[MAX_CONJUNTOS][MAX_ELEMENTOS], int i_contad
 int remover_conjunto(int mat_conjuntos[MAX_CONJUNTOS][MAX_ELEMENTOS], int i_contador, int i_conjuntos[]);
 void inserir_dados(int mat_conjuntos[MAX_CONJUNTOS][MAX_ELEMENTOS], int i_contador, int i_conjuntos[]);
 int interseccao(int i_contador, int i_conjuntos[], int mat_conjuntos[MAX_CONJUNTOS][MAX_ELEMENTOS]);
+float calcula_media(int conjunto, int i_conjuntos[], int mat_conjuntos[][MAX_ELEMENTOS]);
+float calcula_desvio(int conjunto, float media, int i_conjuntos[], int mat_conjuntos[][MAX_ELEMENTOS]);
 
 // funções auxiliares
 int escolher_conjunto(int i_contador);
@@ -17,6 +20,8 @@ int procura_igual(int chave, int conjunto, int i_conjuntos[], int mat_conjuntos[
 int main() {
     int mat_conjuntos[MAX_CONJUNTOS][MAX_ELEMENTOS] = {0};
     int i_conjuntos[8] = {0}; // cada espaço do vetor representa a quantidade de elementos em cada conjunto
+    float med[8] = {0};
+    float std[8] = {0};
     int i_contador = 0, opcao;
 
     do {
@@ -79,8 +84,21 @@ int main() {
 
             case 8:
                 break;
-            case 9:
+            case 9: {
+                short conjunto = escolher_conjunto(i_contador);
+
+                // verifica se os valores já foram calculados pela existência da média antes de calcular (em caso de repetição) 
+                if(med[conjunto] == 0) {
+                    med[conjunto] = calcula_media(conjunto, i_conjuntos, mat_conjuntos);
+                    std[conjunto] = calcula_desvio(conjunto, med[conjunto], i_conjuntos, mat_conjuntos);
+                }
+
+                printf("Dados do CONJUNTO %d:\n", conjunto);
+                printf("Media dos elementos -> %.2f\n", med[conjunto]);
+                printf("Desvio padrao -> %.2f\n\n", std[conjunto]);
+            }
                 break;
+
             case 10:
                 do  {
                     printf("Tem certeza? Todos conjuntos serao perdidos!\n");
@@ -285,6 +303,30 @@ int interseccao(int i_contador, int i_conjuntos[], int mat_conjuntos[MAX_CONJUNT
     mostrar_conjunto(i_contador, mat_conjuntos, i_contador + 1, i_conjuntos);
 
     return 1;
+}
+
+float calcula_media(int conjunto, int i_conjuntos[], int mat_conjuntos[][MAX_ELEMENTOS]) {
+    float soma = 0;
+    int n_elementos = i_conjuntos[conjunto];
+
+    for(int i = 0; i < n_elementos; i++) {
+        soma += mat_conjuntos[conjunto][i];
+    }
+
+    return soma / n_elementos;
+}
+
+float calcula_desvio(int conjunto, float media, int i_conjuntos[], int mat_conjuntos[][MAX_ELEMENTOS]) {
+    int elem, n_elementos = i_conjuntos[conjunto];
+    float radicando = 0;
+
+    for(int i = 0; i < n_elementos; i++) {
+        elem = mat_conjuntos[conjunto][i];
+        radicando += pow(elem - media, 2);
+    }
+    radicando = radicando / n_elementos;
+
+    return sqrt(radicando);
 }
 
 // funções auxiliares:
