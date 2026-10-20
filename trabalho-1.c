@@ -38,7 +38,7 @@ int main() {
             case 1: // cria um conjunto vazio
                 if(i_contador < MAX_CONJUNTOS) {
                     i_contador++;
-                    printf("Voce tem %d conjunto(s) criado(s)!\n\n", i_contador);
+                    printf("Voce tem %d conjunto(s) criado(s)!\n", i_contador);
                 } else {
                     printf("Ops! Parece que voce ja atingiu o numero maximo de conjuntos :c\n\n\n");
                 }
@@ -96,7 +96,7 @@ int main() {
 
                 printf("--- Dados do CONJUNTO %d ---\n", conjunto);
                 printf("Media dos elementos -> %.2f\n", med[conjunto]);
-                printf("Desvio padrao -> %.2f\n\n", std[conjunto]);
+                printf("Desvio padrao -> %.2f\n", std[conjunto]);
             }
                 retornar_menu();
                 break;
@@ -177,7 +177,6 @@ void inserir_dados(int mat_conjuntos[MAX_CONJUNTOS][MAX_ELEMENTOS], int i_contad
         if(elemento == 0) {
             printf("\n\nResultado -> ");
             mostrar_conjunto(indice_conjunto, mat_conjuntos, i_contador, i_conjuntos);
-            printf("\n");
             return; // retorna ao menu
         }
 
@@ -221,7 +220,7 @@ int remover_conjunto(int mat_conjuntos[MAX_CONJUNTOS][MAX_ELEMENTOS], int i_cont
     short ultimo_conjunto = i_contador - 1;
     esvazia_conjunto(ultimo_conjunto, mat_conjuntos, i_conjuntos);
 
-    printf("Conjunto %hd removido com sucesso!\n\n", conjunto);
+    printf("Conjunto %hd removido com sucesso!\n", conjunto);
 
     return 1;
 }
@@ -366,7 +365,6 @@ void mostrar_todos(int mat_conjuntos[MAX_CONJUNTOS][MAX_ELEMENTOS], int i_contad
         }
         printf("\n");
     }
-    printf("\n");
 
     return;
 }
@@ -392,10 +390,9 @@ void busca_valor(int mat_conjuntos[MAX_CONJUNTOS][MAX_ELEMENTOS], int i_contador
             }
         }
     }
-    printf("\n");
 
     if(cont == 0) {
-        printf("Esse valor nao esta em nenhum conjunto!\n\n");
+        printf("Esse valor nao esta em nenhum conjunto!\n");
     }
 
     return;
@@ -444,7 +441,7 @@ int menu() {
     printf(" 6 - Mostrar um conjunto\n");
     printf(" 7 - Mostrar todos os conjuntos\n");
     printf(" 8 - Busca por um valor\n");
-    printf(" 9 - Calcular a madia e o desvio padrao de um conjunto\n");
+    printf(" 9 - Calcular a media e o desvio padrao de um conjunto\n");
     printf("10 - Sair do programa\n");
     printf("\n--- escolha uma das operacoes acima ---\n");
     // entrada do usuário
@@ -524,7 +521,7 @@ void esvazia_conjunto(int indice_conjunto, int mat_conjuntos[][MAX_ELEMENTOS], i
 }
 
 void retornar_menu() {
-    printf(" > Para retornar ao MENU, aperte ENTER\n");
+    printf("\n > Para retornar ao MENU, aperte ENTER\n");
     while(getchar() != '\n');
     getchar();
     printf("\n");
